@@ -85,7 +85,7 @@ pull_request_rules:
           - test
   - name: Title Validator comment
     conditions:
-      - "status-failure=Title Validator"
+      - "check-failure=Title Validator"
       - "-closed"
       - "-merged"
     actions:
@@ -96,7 +96,7 @@ pull_request_rules:
           Please check [Contributing Guidelines](https://github.com/unknowIfGuestInDream/javafxTool/blob/master/CONTRIBUTING.md) for more information.
   - name: mergefreeze check comment
     conditions:
-      - "status-failure=mergefreeze"
+      - "check-failure=mergefreeze"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -108,7 +108,7 @@ pull_request_rules:
           The current code is frozen, please wait for the unfreeze to merge.
   - name: GitGuardian check comment
     conditions:
-      - "status-failure=GitGuardian Security Checks"
+      - "check-failure=GitGuardian Security Checks"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -122,12 +122,12 @@ pull_request_rules:
   - name: Build check comment
     conditions:
       - or:
-          - "status-failure=build (11, macos-latest)"
-          - "status-failure=build (11, ubuntu-latest)"
-          - "status-failure=build (11, windows-latest)"
-          - "status-failure=build (17, macos-latest)"
-          - "status-failure=build (17, ubuntu-latest)"
-          - "status-failure=build (17, windows-latest)"
+          - "check-failure=build (11, macos-latest)"
+          - "check-failure=build (11, ubuntu-latest)"
+          - "check-failure=build (11, windows-latest)"
+          - "check-failure=build (17, macos-latest)"
+          - "check-failure=build (17, ubuntu-latest)"
+          - "check-failure=build (17, windows-latest)"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -140,7 +140,7 @@ pull_request_rules:
           Please confirm that the compilation is passed before submitting.
   - name: Dependency-review check comment
     conditions:
-      - "status-failure=dependency-review"
+      - "check-failure=dependency-review"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -165,15 +165,15 @@ pull_request_rules:
           Could you please fix them?
   - name: All check pass comment
     conditions:
-      - status-success=Title Validator
-      - status-success=dependency-review
-      - status-success=build (11, macos-latest)
-      - status-success=build (11, ubuntu-latest)
-      - status-success=build (11, windows-latest)
-      - status-success=build (17, ubuntu-latest)
-      - status-success=build (17, macos-latest)
-      - status-success=build (17, windows-latest)
-      - status-success=GitGuardian Security Checks
+      - check-success=Title Validator
+      - check-success=dependency-review
+      - check-success=build (11, macos-latest)
+      - check-success=build (11, ubuntu-latest)
+      - check-success=build (11, windows-latest)
+      - check-success=build (17, ubuntu-latest)
+      - check-success=build (17, macos-latest)
+      - check-success=build (17, windows-latest)
+      - check-success=GitGuardian Security Checks
       - "-closed"
       - "-draft"
       - "-conflict"
@@ -188,17 +188,17 @@ pull_request_rules:
       - author!=unknowIfGuestInDream
       - author!=dependabot[bot]
       - "#approved-reviews-by>=1"
-      - status-success=Title Validator
-      - status-success=dependency-review
-      - status-success=build (11, macos-latest)
-      - status-success=build (11, ubuntu-latest)
-      - status-success=build (11, windows-latest)
-      - status-success=build (17, ubuntu-latest)
-      - status-success=build (17, macos-latest)
-      - status-success=build (17, windows-latest)
-      - status-success=GitGuardian Security Checks
-      - status-success=mergefreeze
-      - status-success=WIP
+      - check-success=Title Validator
+      - check-success=dependency-review
+      - check-success=build (11, macos-latest)
+      - check-success=build (11, ubuntu-latest)
+      - check-success=build (11, windows-latest)
+      - check-success=build (17, ubuntu-latest)
+      - check-success=build (17, macos-latest)
+      - check-success=build (17, windows-latest)
+      - check-success=GitGuardian Security Checks
+      - check-success=mergefreeze
+      - check-success=WIP
       - label!=invalid
       - "-closed"
       - "-draft"
@@ -218,7 +218,7 @@ pull_request_rules:
     conditions:
       - author=dependabot[bot]
       - "#approved-reviews-by>=1"
-      - "-status-failure=Title Validator"
+      - "-check-failure=Title Validator"
       - label!=invalid
       - "-closed"
       - "-draft"
@@ -230,7 +230,7 @@ pull_request_rules:
   - name: automatic merge for ImgBot pull requests
     conditions:
       - author=imgbot[bot]
-      - "-status-failure=Title Validator"
+      - "-check-failure=Title Validator"
       - "#approved-reviews-by>=1"
       - label!=invalid
       - "-closed"
